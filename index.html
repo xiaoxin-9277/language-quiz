@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>一般过去时与一般现在时 · 自主练习</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f4f6fb;color:#1f2430;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 132px}
+
+  /* ---------- 顶部信息 ---------- */
+  .hero{background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 2px 12px rgba(31,36,48,.06)}
+  .kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#3b5bdb}
+  h1{margin:0 0 12px;font-size:20px;line-height:1.35;letter-spacing:.2px}
+  .goal{
+    margin:0;font-size:14px;line-height:1.7;color:#414a5e;background:#f4f6ff;
+    border-left:3px solid #3b5bdb;border-radius:0 8px 8px 0;padding:9px 11px;
+  }
+  .review{margin-top:14px;padding-top:12px;border-top:1px dashed #e4e8f2}
+  .review-t{margin:0 0 6px;font-size:12.5px;font-weight:700;color:#6b7280}
+  .review .en{margin:0 0 4px;font-size:15px;color:#16233a;font-weight:500}
+  .review .zh{font-size:13px;color:#7a8296;font-weight:400}
+  .tip{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:#8a6f34;background:#fdf8ec;border-radius:8px;padding:8px 10px}
+
+  /* ---------- 进度 ---------- */
+  .progress{margin:14px 0 4px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px rgba(31,36,48,.05)}
+  .prow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b5263;font-weight:600}
+  .pbar{margin-top:8px;height:8px;border-radius:99px;background:#eceff7;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3b5bdb,#6f8bf5);transition:width .25s ease}
+
+  /* ---------- 题目卡 ---------- */
+  .q{
+    background:#fff;border-radius:16px;padding:16px;margin:14px 0 0;
+    box-shadow:0 2px 10px rgba(31,36,48,.05);scroll-margin-top:12px;
+  }
+  .q.missing{box-shadow:0 0 0 2px #f0a3ac,0 2px 10px rgba(31,36,48,.05)}
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .num{
+    width:26px;height:26px;border-radius:50%;background:#eef1fb;color:#3b5bdb;
+    font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .tag{font-size:11px;color:#6b7280;background:#f2f4f9;border-radius:99px;padding:2px 9px}
+  .scene{
+    margin:0 0 10px;font-size:13px;line-height:1.65;color:#5b6274;
+    background:#fbfbfd;border:1px dashed #e2e6f0;border-radius:10px;padding:8px 10px;
+  }
+  .stem{margin:0 0 4px;font-size:16.5px;line-height:1.8;color:#16233a;font-weight:500}
+  .bk{display:inline-block;width:2.6em;height:1em;border-bottom:2px solid #a8b4d8;margin:0 .18em;vertical-align:-2px}
+
+  /* ---------- 选项 ---------- */
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+    font:inherit;color:inherit;background:#fff;border:1.5px solid #e4e8f2;border-radius:12px;
+    padding:11px 12px;margin-top:9px;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .key{
+    flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid #cdd5e6;color:#5b6274;
+    font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .opt .txt{flex:1;font-size:15.5px;line-height:1.55}
+  .opt.sel{border-color:#3b5bdb;background:#f2f5ff}
+  .opt.sel .key{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
+  .opt.ok{border-color:#0f9d6b;background:#eefaf4}
+  .opt.ok .key{background:#0f9d6b;border-color:#0f9d6b;color:#fff}
+  .opt.no{border-color:#d94456;background:#fdeef0}
+  .opt.no .key{background:#d94456;border-color:#d94456;color:#fff}
+  .badge{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:99px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+  .badge.ok{background:#0f9d6b;color:#fff}
+  .badge.no{background:#d94456;color:#fff}
+
+  /* ---------- 解析 ---------- */
+  .exp{margin-top:13px;background:#f7f9ff;border:1px solid #e7ecff;border-radius:12px;padding:12px}
+  .eh{margin:0 0 8px;font-size:12.5px;font-weight:800;color:#2b3a67;background:#e4ebff;display:inline-block;padding:2px 10px;border-radius:99px}
+  .ek{margin:0 0 9px;font-size:13.5px;line-height:1.75;color:#3a4358}
+  .exp ul{margin:0;padding:0;list-style:none}
+  .exp li{font-size:13px;line-height:1.7;color:#5a6376;margin:0 0 5px}
+  .exp li b{color:#3b4a70}
+  .exp li.good{color:#0d7a52}
+  .exp li.good b{color:#0d7a52}
+
+  /* ---------- 成绩 ---------- */
+  .summary{
+    background:linear-gradient(135deg,#3b5bdb,#6a86f0);color:#fff;border-radius:16px;
+    padding:16px;margin:14px 0 0;box-shadow:0 6px 18px rgba(59,91,219,.25);scroll-margin-top:12px;
+  }
+  .stitle{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.9}
+  .score{margin:2px 0 4px;font-size:30px;font-weight:800;line-height:1.2}
+  .score .tot{font-size:16px;font-weight:600;opacity:.85}
+  .ssub{margin:0;font-size:13px;line-height:1.65;opacity:.95}
+
+  /* ---------- 底部操作 ---------- */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);border-top:1px solid #e6e9f2;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .bar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px}
+  .btn{
+    flex:1;border:0;border-radius:12px;padding:13px 10px;
+    font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  }
+  .btn.primary{background:#3b5bdb;color:#fff;box-shadow:0 4px 12px rgba(59,91,219,.28)}
+  .btn.ghost{background:#eef1fb;color:#3b5bdb}
+  .btn:active{transform:scale(.99)}
+
+  /* ---------- 轻提示 ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:90px;z-index:30;max-width:86vw;
+    transform:translateX(-50%) translateY(10px);
+    background:rgba(31,36,48,.95);color:#fff;font-size:13.5px;line-height:1.5;
+    padding:9px 15px;border-radius:99px;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">英语 · 初级 · 自主练习</p>
+    <h1>一般过去时 与 一般现在时</h1>
+    <p class="goal"><b>学习目标：</b>能分清“每天的习惯”和“昨天发生的事”，并选出正确的动词形式。</p>
+    <div class="review">
+      <p class="review-t">本课例句回顾</p>
+      <p class="en" dir="ltr" lang="en">I walk to school every day. <span class="zh">我每天步行上学。</span></p>
+      <p class="en" dir="ltr" lang="en">I walked to school yesterday. <span class="zh">我昨天步行上学。</span></p>
+      <p class="tip">小提示：看到 every day / usually / often 想“现在”；看到 yesterday / last… / …ago 想“过去”。</p>
+    </div>
+  </header>
+
+  <section class="progress" aria-label="答题进度">
+    <div class="prow"><span>答题进度</span><span id="pText">0 / 5</span></div>
+    <div class="pbar"><i id="pBar"></i></div>
+  </section>
+
+  <main id="quiz"></main>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="bar"><div class="inner" id="barInner"></div></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LETTER = ['A', 'B', 'C', 'D'];
+
+  var QUESTIONS = [
+    {
+      id: 1,
+      tag: '理解 · 看时间词',
+      scene: '',
+      stem: 'Lisa <span class="bk"></span> her homework after dinner every evening.',
+      options: ['finishes', 'finished', 'finish', 'finishing'],
+      answer: 0,
+      key: 'every evening 说明这是每天都做的习惯，要用一般现在时；主语 Lisa 是第三人称单数，动词要加 -s，所以填 finishes。',
+      why: [
+        'finishes —— 一般现在时 + 第三人称单数，与 every evening 表示的日常习惯一致。',
+        'finished —— 一般过去时，说的是过去某一次，和 every evening（每天傍晚）矛盾。',
+        'finish —— 一般现在时但没有加 -s，主语 Lisa 是第三人称单数，主谓不一致。',
+        'finishing —— -ing 形式不能单独作谓语，句子就没有谓语动词了。'
+      ]
+    },
+    {
+      id: 2,
+      tag: '理解 · 看时间词',
+      scene: '',
+      stem: 'Amy <span class="bk"></span> to the library yesterday, because she was ill.',
+      options: ["doesn't go", "don't go", "didn't go", "not go"],
+      answer: 2,
+      key: 'yesterday 和后面的 was ill 都指向过去，说的是昨天这一次没去，要用一般过去时的否定 didn\'t + 动词原形，所以填 didn\'t go。',
+      why: [
+        "doesn't go —— 一般现在时的否定，说的是平时的习惯，与 yesterday、was 的过去时间冲突。",
+        "don't go —— 时态不对；而且主语 Amy 是第三人称单数，助动词也不能用 don't。",
+        "didn't go —— 一般过去时的否定，didn't 后面用动词原形 go，正确。",
+        "not go —— 缺少助动词 didn't，不能单独构成否定谓语。"
+      ]
+    },
+    {
+      id: 3,
+      tag: '情境辨析 · 校园',
+      scene: '爸爸问你：“How do you usually go to school?”（你平时怎么去上学？）你要说出自己的日常习惯。',
+      stem: '— How do you usually go to school?<br>— <span class="bk"></span>',
+      options: [
+        'I took the bus to school yesterday.',
+        'I take the bus to school every day.',
+        'I taked the bus to school every day.',
+        'I taking the bus to school every day.'
+      ],
+      answer: 1,
+      key: '爸爸问的是 usually（平时）的习惯，要用一般现在时；主语 I 后面用动词原形 take，every day 也提示日常习惯，所以选 I take the bus to school every day.',
+      why: [
+        'I took the bus to school yesterday. —— 说的是“昨天”，回答的是过去某一次的事，没有回答“平时”这个问题。',
+        'I take the bus to school every day. —— 一般现在时 + every day，正好说明日常习惯。',
+        'I taked the bus to school every day. —— take 的过去式是 took，没有 taked 这个词；这里也需要一般现在时 take。',
+        'I taking the bus to school every day. —— 少了 be 动词，-ing 形式不能单独作谓语。'
+      ]
+    },
+    {
+      id: 4,
+      tag: '情境辨析 · 家里',
+      scene: '早上你把作业忘在家里了，现在向老师说明这一次的情况。',
+      stem: '— Sorry, Miss Li. I <span class="bk"></span> my homework at home this morning.',
+      options: ['leave', 'leaves', 'am leave', 'left'],
+      answer: 3,
+      key: 'this morning 指已经过去的今天早上，事情已经发生完了，要用一般过去时；leave 的过去式是 left，所以填 left。',
+      why: [
+        'leave —— 一般现在时，表示经常性的习惯（我平时总把作业忘在家），说不清“今天早上这一次”。',
+        'leaves —— 第三人称单数形式，主语是 I，主谓不一致。',
+        'am leave —— be 动词后面不能直接跟动词原形，结构错误。',
+        'left —— 一般过去时，与 this morning 表示的过去时间一致。'
+      ]
+    },
+    {
+      id: 5,
+      tag: '迁移运用 · 新场景',
+      scene: '新场景：暑期海边。选项里的两个词，按顺序填两个空。',
+      stem: 'Ken and I often <span class="bk"></span> to the beach in summer. Last July we <span class="bk"></span> a big sandcastle there.',
+      options: ['go / made', 'went / make', 'go / make', 'went / made'],
+      answer: 0,
+      key: '第一空 often … in summer 说的是每年夏天的习惯，用一般现在时 go；第二空 Last July 指去年七月已经发生的事，用一般过去时 made。',
+      why: [
+        'go / made —— 两个空都对：习惯用一般现在时，去年七月的事用一般过去时。',
+        'went / make —— 两个空都反了：often 表习惯要用现在时，Last July 要用过去时。',
+        'go / make —— 第一个空对，第二个空用现在时，与 Last July 冲突。',
+        'went / made —— 第二个空对，第一个空用过去时，与 often 表习惯冲突。'
+      ]
+    }
+  ];
+
+  var state = { round: [], answers: [], submitted: false, mode: 'all' };
+
+  var quizEl = document.getElementById('quiz');
+  var barEl = document.getElementById('barInner');
+  var pText = document.getElementById('pText');
+  var pBar = document.getElementById('pBar');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(hideToast, 3200);
+  }
+
+  function hideToast() {
+    toastEl.classList.remove('show');
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+  }
+
+  function cardHTML(q, i) {
+    var a = state.answers[i];
+    var done = state.submitted;
+    var opts = '';
+
+    q.options.forEach(function (text, oi) {
+      var cls = 'opt';
+      if (done) {
+        if (oi === q.answer) { cls += ' ok'; }
+        else if (oi === a) { cls += ' no'; }
+      } else if (oi === a) {
+        cls += ' sel';
+      }
+
+      var badge = '';
+      if (done) {
+        if (oi === q.answer && oi === a) {
+          badge = '<span class="badge ok">正确答案 · 你选的</span>';
+        } else if (oi === q.answer) {
+          badge = '<span class="badge ok">正确答案</span>';
+        } else if (oi === a) {
+          badge = '<span class="badge no">你的选择</span>';
+        }
+      }
+
+      opts += '<button type="button" class="' + cls + '" data-i="' + i + '" data-o="' + oi + '">'
+            + '<span class="key">' + LETTER[oi] + '</span>'
+            + '<span class="txt">' + text + badge + '</span>'
+            + '</button>';
+    });
+
+    var exp = '';
+    if (done) {
+      var lis = q.options.map(function (_, oi) {
+        return '<li class="' + (oi === q.answer ? 'good' : '') + '"><b>' + LETTER[oi] + '.</b> ' + q.why[oi] + '</li>';
+      }).join('');
+      exp = '<div class="exp">'
+          + '<p class="eh">正确答案：' + LETTER[q.answer] + '</p>'
+          + '<p class="ek">' + q.key + '</p>'
+          + '<ul>' + lis + '</ul>'
+          + '</div>';
+    }
+
+    return '<section class="q" id="q' + i + '">'
+         + '<div class="qhead"><span class="num">' + q.id + '</span><span class="tag">' + q.tag + '</span></div>'
+         + (q.scene ? '<p class="scene">' + q.scene + '</p>' : '')
+         + '<p class="stem" dir="ltr" lang="en">' + q.stem + '</p>'
+         + opts
+         + exp
+         + '</section>';
+  }
+
+  function summaryHTML() {
+    var total = state.round.length;
+    var score = 0;
+    state.round.forEach(function (q, i) {
+      if (state.answers[i] === q.answer) { score++; }
+    });
+    var wrong = total - score;
+
+    var sub = (state.mode === 'wrong' ? '本轮只练错题：共 ' : '共 ') + total + ' 题，答对 ' + score + ' 题。';
+    var tail = wrong === 0
+      ? '全部答对，很棒！'
+      : '下面每道题都标出了你的选择、正确答案和原因，看完可以只练错题。';
+
+    return '<section class="summary" id="summary">'
+         + '<p class="stitle">本轮得分</p>'
+         + '<p class="score">' + score + ' <span class="tot">/ ' + total + '</span></p>'
+         + '<p class="ssub">' + sub + tail + '</p>'
+         + '</section>';
+  }
+
+  function updateProgress() {
+    var total = state.round.length;
+    var answered = 0;
+    state.answers.forEach(function (a) { if (a !== null && a !== undefined) { answered++; } });
+    pText.textContent = answered + ' / ' + total;
+    pBar.style.width = total ? (answered / total * 100) + '%' : '0%';
+  }
+
+  function renderBar() {
+    if (!state.submitted) {
+      barEl.innerHTML = '<button type="button" class="btn primary" id="btnSubmit">交卷</button>';
+      document.getElementById('btnSubmit').addEventListener('click', submit);
+      return;
+    }
+
+    var score = 0;
+    state.round.forEach(function (q, i) {
+      if (state.answers[i] === q.answer) { score++; }
+    });
+    var wrong = state.round.length - score;
+
+    if (wrong > 0) {
+      barEl.innerHTML = '<button type="button" class="btn primary" id="btnWrong">只练错题（' + wrong + ' 题）</button>'
+                      + '<button type="button" class="btn ghost" id="btnAll">全部重做</button>';
+      document.getElementById('btnWrong').addEventListener('click', startWrongRound);
+    } else {
+      barEl.innerHTML = '<button type="button" class="btn primary" id="btnAll">全部重做</button>';
+    }
+    document.getElementById('btnAll').addEventListener('click', startFullRound);
+  }
+
+  function renderAll() {
+    var html = '';
+    if (state.submitted) { html += summaryHTML(); }
+    state.round.forEach(function (q, i) { html += cardHTML(q, i); });
+    quizEl.innerHTML = html;
+    updateProgress();
+    renderBar();
+  }
+
+  function startRound(list, mode) {
+    state.round = list.slice();
+    state.answers = new Array(list.length).fill(null);
+    state.submitted = false;
+    state.mode = mode;
+    hideToast();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startFullRound() {
+    startRound(QUESTIONS, 'all');
+  }
+
+  function startWrongRound() {
+    var wrongList = [];
+    state.round.forEach(function (q, i) {
+      if (state.answers[i] !== q.answer) { wrongList.push(q); }
+    });
+    if (!wrongList.length) { return; }
+    startRound(wrongList, 'wrong');
+  }
+
+  function submit() {
+    var missing = [];
+    state.answers.forEach(function (a, i) {
+      if (a === null || a === undefined) { missing.push(i); }
+    });
+
+    if (missing.length) {
+      missing.forEach(function (i) {
+        var card = document.getElementById('q' + i);
+        if (card) { card.classList.add('missing'); }
+      });
+      var nums = missing.map(function (i) { return state.round[i].id; }).join('、');
+      showToast('还有第 ' + nums + ' 题没有作答，请先选一个答案');
+      var first = document.getElementById('q' + missing[0]);
+      if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      return;
+    }
+
+    hideToast();
+    state.submitted = true;
+    renderAll();
+    var summary = document.getElementById('summary');
+    if (summary) { summary.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  quizEl.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.opt') : null;
+    if (!opt || state.submitted) { return; }
+
+    var i = Number(opt.getAttribute('data-i'));
+    var o = Number(opt.getAttribute('data-o'));
+    state.answers[i] = o;
+
+    var card = document.getElementById('q' + i);
+    if (card) {
+      card.classList.remove('missing');
+      var all = card.querySelectorAll('.opt');
+      for (var k = 0; k < all.length; k++) {
+        all[k].classList.toggle('sel', Number(all[k].getAttribute('data-o')) === o);
+      }
+    }
+    updateProgress();
+  });
+
+  startRound(QUESTIONS, 'all');
+})();
+</script>
+</body>
+</html>
